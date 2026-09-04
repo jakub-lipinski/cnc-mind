@@ -6,7 +6,6 @@ use App\Models\Material;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Masmerise\Toaster\Toaster;
 
 class Materials extends Component
 {
@@ -59,7 +58,6 @@ class Materials extends Component
         ]);
 
         $this->modal('add-material')->close();
-        Toaster::success(__('Material has been successfully added.'));
     }
 
     public function editMaterial(Material $material)
@@ -94,7 +92,6 @@ class Materials extends Component
         ]);
 
         $this->modal('edit-material')->close();
-        Toaster::success(__('Material has been successfully updated.'));
     }
 
     public function showDeleteMaterialModal(Material $material)
@@ -106,7 +103,6 @@ class Materials extends Component
     public function deleteMaterial(Material $material)
     {
         auth()->user()->materials()->where('id', $material->id)->delete();
-        Toaster::success(__('Material has been successfully deleted.'));
     }
 
     public function render()

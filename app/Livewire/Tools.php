@@ -6,7 +6,7 @@ use App\Models\Tool;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Masmerise\Toaster\Toaster;
+use Flux\Flux;
 
 class Tools extends Component
 {
@@ -67,7 +67,6 @@ class Tools extends Component
         ]);
 
         $this->modal('add-tool')->close();
-        Toaster::success(__('Tool has been successfully added.'));
     }
 
     public function editTool(Tool $tool)
@@ -108,7 +107,6 @@ class Tools extends Component
         ]);
 
         $this->modal('edit-tool')->close();
-        Toaster::success(__('Tool has been successfully updated.'));
     }
 
     public function showDeleteToolModal(Tool $tool)
@@ -122,7 +120,7 @@ class Tools extends Component
         auth()->user()->tools()->where('id', $this->deleting_tool->id)->delete();
         $this->deleting_tool = null;
         $this->modal('delete-tool')->close();
-        Toaster::success(__('Tool has been successfully deleted.'));
+        auth()->user()->tools()->where('id', $tool->id)->delete();
     }
 
     public function render()

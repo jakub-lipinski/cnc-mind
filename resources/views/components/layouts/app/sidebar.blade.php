@@ -129,7 +129,6 @@
     </flux:header>
 
     {{ $slot }}
-    <x-toaster-hub />
     @fluxScripts
 </body>
 

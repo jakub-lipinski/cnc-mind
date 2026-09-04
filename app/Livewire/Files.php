@@ -10,7 +10,6 @@ use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
-use Masmerise\Toaster\Toaster;
 
 class Files extends Component
 {
@@ -55,14 +54,12 @@ class Files extends Component
         UploadFileToVectorStore::dispatch($file->id, $store->id);
 
         $this->modal('add-file')->close();
-        Toaster::success(__('File has been successfully added.'));
     }
 
     public function deleteFile(File $file)
     {
         auth()->user()->files()->where('id', $file->id)->delete();
         Storage::delete($file->path);
-        Toaster::success(__('File has been successfully deleted.'));
     }
 
     public function render()

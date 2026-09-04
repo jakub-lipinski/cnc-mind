@@ -7,7 +7,6 @@ use App\Models\Operation;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Masmerise\Toaster\Toaster;
 
 class Operations extends Component
 {
@@ -74,8 +73,6 @@ class Operations extends Component
         CreateOperation::dispatch($operation, auth()->user()->id, $validated, $this->want_g_code);
 
         $this->modal('add-operation')->close();
-
-        Toaster::success(__('Operation has been added to queue.'));
     }
 
     public function seeOperation(Operation $operation)
@@ -145,13 +142,11 @@ class Operations extends Component
             'notes' => $this->notes,
         ]);
         $this->modal('edit-operation')->close();
-        Toaster::success(__('Operation has been successfully updated.'));
     }
 
     public function deleteOperation(Operation $operation)
     {
         auth()->user()->operations()->where('id', $operation->id)->delete();
-        Toaster::success(__('Operation has been successfully deleted.'));
     }
 
     public function render()
