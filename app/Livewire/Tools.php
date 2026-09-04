@@ -6,7 +6,6 @@ use App\Models\Tool;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Flux\Flux;
 
 class Tools extends Component
 {
@@ -120,7 +119,6 @@ class Tools extends Component
         auth()->user()->tools()->where('id', $this->deleting_tool->id)->delete();
         $this->deleting_tool = null;
         $this->modal('delete-tool')->close();
-        auth()->user()->tools()->where('id', $tool->id)->delete();
     }
 
     public function render()
