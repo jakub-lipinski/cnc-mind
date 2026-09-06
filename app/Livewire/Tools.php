@@ -6,6 +6,7 @@ use App\Models\Tool;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
+use Flux\Flux;
 
 class Tools extends Component
 {
@@ -16,43 +17,35 @@ class Tools extends Component
     public ?Tool $deleting_tool = null;
 
     #[Validate('required|string|max:255')]
-    public $name = '';
+    public string $name = '';
 
     #[Validate('required|string|max:255')]
-    public $type = '';
+    public string $type = '';
 
     #[Validate('required|string|max:255')]
-    public $material = '';
+    public string $material = '';
 
     #[Validate('nullable|numeric')]
-    public $diameter = '';
+    public ?float $diameter = null;
 
-    #[Validate('nullable|numeric')]
-    public $flutes = '';
-
-    #[Validate('nullable|string|max:255')]
-    public $insert_shape = '';
+    #[Validate('required|numeric')]
+    public int $flutes = 1;
 
     #[Validate('nullable|string|max:255')]
-    public $insert_code = '';
+    public string $insert_shape = '';
 
-    public function showAddToolModal()
+    #[Validate('nullable|string|max:255')]
+    public string $insert_code = '';
+
+    public function createTool()
     {
         $this->reset();
         $this->modal('add-tool')->show();
     }
 
-    public function addTool()
+    public function storeTool()
     {
         $validated = $this->validate();
-
-        if ($validated['diameter'] === '') {
-            $validated['diameter'] = null;
-        }
-
-        if ($validated['flutes'] === '') {
-            $validated['flutes'] = 1;
-        }
 
         Tool::create([
             'user_id' => auth()->id(),
@@ -66,6 +59,7 @@ class Tools extends Component
         ]);
 
         $this->modal('add-tool')->close();
+        Flux::toast(__('Tool has been successfully added.'), variant: 'success');
     }
 
     public function editTool(Tool $tool)
@@ -106,6 +100,7 @@ class Tools extends Component
         ]);
 
         $this->modal('edit-tool')->close();
+        Flux::toast(__('Tool has been successfully updated.'), variant: 'success');
     }
 
     public function showDeleteToolModal(Tool $tool)
@@ -119,11 +114,12 @@ class Tools extends Component
         auth()->user()->tools()->where('id', $this->deleting_tool->id)->delete();
         $this->deleting_tool = null;
         $this->modal('delete-tool')->close();
+        Flux::toast(__('Tool has been successfully deleted.'), variant: 'success');
     }
 
     public function render()
     {
-        $tools = auth()->user()->tools()->paginate(5);
+        $tools = auth()->user()->tools()->paginate(10);
 
         return view('livewire.tools', compact('tools'));
     }
