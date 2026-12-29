@@ -55,7 +55,7 @@
     @endif
 
     <!-- Create tool modal -->
-    <flux:modal name="add-tool" class="w-3/4 md:w-lg">
+    <flux:modal name="create-tool" class="w-3/4 md:w-lg">
         <div class="space-y-6">
             <div>
                 <flux:heading size="lg">{{ __('Add Tool') }}</flux:heading>

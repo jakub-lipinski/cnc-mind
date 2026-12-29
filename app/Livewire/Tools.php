@@ -40,7 +40,7 @@ class Tools extends Component
     public function createTool()
     {
         $this->reset();
-        $this->modal('add-tool')->show();
+        $this->modal('create-tool')->show();
     }
 
     public function storeTool()
@@ -58,7 +58,7 @@ class Tools extends Component
             'insert_code' => $validated['insert_code'],
         ]);
 
-        $this->modal('add-tool')->close();
+        $this->modal('create-tool')->close();
         Flux::toast(__('Tool has been successfully added.'), variant: 'success');
     }
 

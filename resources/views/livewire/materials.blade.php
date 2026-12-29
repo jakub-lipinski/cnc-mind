@@ -6,7 +6,7 @@
                     <flux:heading size="lg">{{ __('Materials') }}</flux:heading>
                     <flux:text class="mt-1">{{ __('List of materials available in the system.') }}</flux:text>
                 </div>
-                <flux:button wire:click="showAddMaterialModal" class="cursor-pointer" variant="primary">
+                <flux:button wire:click="createMaterial" class="cursor-pointer" variant="primary">
                     {{ __('Add Material') }}</flux:button>
             </div>
             <table class="w-full text-sm text-left rtl:text-right text-body">
@@ -57,7 +57,7 @@
         {{ $materials->links() }}
 
         <!-- Add material modal -->
-        <flux:modal name="add-material" class="w-3/4 md:w-lg">
+        <flux:modal name="create-material" class="w-3/4 md:w-lg">
             <div class="space-y-6">
                 <div>
                     <flux:heading size="lg">{{ __('Add Material') }}</flux:heading>
@@ -66,7 +66,7 @@
                     </flux:text>
                 </div>
 
-                <form wire:submit="addMaterial" class="w-full flex flex-col gap-4">
+                <form wire:submit="storeMaterial" class="w-full flex flex-col gap-4">
                     <flux:input wire:model="name" label="{{ __('Material name') }}"
                         placeholder="{{ __('Display name') }}" />
                     <flux:select wire:model.live="category" class="w-full" label="{{ __('Material category (ISO)') }}"

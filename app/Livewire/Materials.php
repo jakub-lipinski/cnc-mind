@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Material;
+use Flux\Flux;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -16,36 +17,32 @@ class Materials extends Component
     public ?Material $deleting_material = null;
 
     #[Validate('required|string|max:255')]
-    public $name = '';
+    public string $name = '';
 
     #[Validate('required|string|max:255')]
-    public $category = '';
+    public string $category = '';
 
     #[Validate('nullable|string|max:255')]
-    public $sub_category = '';
+    public ?string $sub_category = '';
 
     #[Validate('nullable|string|in:hb,hrc,hv')]
-    public $hardness_unit = '';
+    public string $hardness_unit = '';
 
     #[Validate('nullable|numeric')]
-    public $hardness_value = '';
+    public ?float $hardness_value = null;
 
     #[Validate('nullable|string|max:1000')]
-    public $notes = '';
+    public ?string $notes = '';
 
-    public function showAddMaterialModal()
+    public function createMaterial()
     {
         $this->reset();
-        $this->modal('add-material')->show();
+        $this->modal('create-material')->show();
     }
 
-    public function addMaterial()
+    public function storeMaterial()
     {
         $validated = $this->validate();
-
-        if ($validated['hardness_value'] === '') {
-            $validated['hardness_value'] = null;
-        }
 
         Material::create([
             'user_id' => auth()->id(),
@@ -57,7 +54,8 @@ class Materials extends Component
             'notes' => $validated['notes'],
         ]);
 
-        $this->modal('add-material')->close();
+        $this->modal('create-material')->close();
+        Flux::toast(__('Material has been successfully added.'), variant: 'success');
     }
 
     public function editMaterial(Material $material)
@@ -92,6 +90,7 @@ class Materials extends Component
         ]);
 
         $this->modal('edit-material')->close();
+        Flux::toast(__('Material has been successfully updated.'), variant: 'success');
     }
 
     public function showDeleteMaterialModal(Material $material)
@@ -103,11 +102,14 @@ class Materials extends Component
     public function deleteMaterial(Material $material)
     {
         auth()->user()->materials()->where('id', $material->id)->delete();
+        $this->deleting_material = null;
+        $this->modal('delete-material')->close();
+        Flux::toast(__('Material has been successfully deleted.'), variant: 'success');
     }
 
     public function render()
     {
-        $materials = auth()->user()->materials()->paginate(5);
+        $materials = auth()->user()->materials()->paginate(10);
 
         return view('livewire.materials', compact('materials'));
     }
